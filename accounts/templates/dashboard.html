@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+
+{% block title %}
+Dashboard — {{ user.username }}
+{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="{% url 'dashboard' %}" class="navbar-brand">✦ AuthSystem</a>
+    <div class="navbar-user">
+      <div class="user-badge">
+        <div class="user-avatar">{{ user.username|first }}</div>
+        {{ user.username }}
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenu -->
+  <main class="dashboard-main">
+
+    <div class="dashboard-header">
+      <h2>Bonjour, {{ user.username }} 👋</h2>
+      <p>Voici un aperçu de votre espace personnel.</p>
+    </div>
+
+    <!-- Cartes info -->
+    <div class="dashboard-grid">
+
+      <div class="info-card">
+        <span class="card-icon">👤</span>
+        <div class="card-label">Nom d'utilisateur</div>
+        <div class="card-value">{{ user.username }}</div>
+      </div>
+
+      <div class="info-card">
+        <span class="card-icon">📧</span>
+        <div class="card-label">Adresse email</div>
+        <div class="card-value">{{ user.email }}</div>
+      </div>
+
+      <div class="info-card">
+        <span class="card-icon">📅</span>
+        <div class="card-label">Membre depuis</div>
+        <div class="card-value">{{ user.date_joined|date:"d M Y" }}</div>
+      </div>
+
+      <div class="info-card">
+        <span class="card-icon">🔒</span>
+        <div class="card-label">Statut du compte</div>
+        <div class="card-value">
+          <span class="status-badge active">Actif</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Actions -->
+    <div class="actions-section">
+      <h3>Actions disponibles</h3>
+      <div class="actions-list">
+
+        <a href="{% url 'reset_password' %}" class="btn-secondary">
+          🔑 Changer de mot de passe
+        </a>
+
+        <form method="POST" action="{% url 'logout' %}" class="logout-form">
+          {% csrf_token %}
+          <button type="submit" class="btn-danger">
+            🚪 Se déconnecter
+          </button>
+        </form>
+
+      </div>
+    </div>
+
+  </main>
+</div>
+{% endblock %}
